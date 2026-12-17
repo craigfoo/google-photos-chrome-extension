@@ -10,7 +10,7 @@
   <main>
     <header>
       <h1>Privacy policy</h1>
-      <p class="tagline">Upload to Google Photos (Chrome extension) · last updated 19 September 2026</p>
+      <p class="tagline">Upload to Google Photos (Chrome extension) · last updated 17 December 2026</p>
     </header>
 
     <section>
@@ -47,6 +47,20 @@
         <li>No browsing history, page content, or list of sites you visit.</li>
         <li>No usage analytics, crash reports or telemetry.</li>
         <li>No personal information. The extension does not know your name or email address.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How your data is protected</h2>
+      <ul>
+        <li><strong>Encryption in transit.</strong> Your image and your access token are sent to Google only over HTTPS (TLS) to <code>https://photoslibrary.googleapis.com</code>. The extension contacts no other server.</li>
+        <li><strong>No server, no copies.</strong> The extension has no backend. Image bytes are held only in your browser's memory while one upload runs and are discarded as soon as it finishes or fails. They are never written to disk, cached or sent anywhere except Google Photos.</li>
+        <li><strong>Access token handling.</strong> Sign-in uses Chrome's built-in <code>chrome.identity</code> API. Chrome itself stores, encrypts and refreshes the OAuth token. The extension never writes the token to extension storage, logs or any file, and never sends it anywhere except in the HTTPS Authorization header of requests to the Google Photos Library API. If Google rejects a token, the extension tells Chrome to discard it.</li>
+        <li><strong>Least privilege.</strong> The only Google scope requested is <code>photoslibrary.appendonly</code>, so the extension cannot read, list, edit, share or delete anything already in your library. Access to an image's website is requested per site, only when you upload from it, and only to download that one image.</li>
+        <li><strong>Isolation.</strong> The upload runs in the extension's isolated service worker. The progress toast it shows on a page is drawn in a closed shadow DOM, so the page cannot read it, and the extension does not read the rest of the page's content.</li>
+        <li><strong>Minimal storage.</strong> The only things saved are your album setting (on/off and the album name, in Chrome's synced extension storage) and the ID of that album (in local extension storage). Both are deleted when you remove the extension.</li>
+        <li><strong>No sale or sharing.</strong> No data is sold, shared with third parties, used for advertising, or used to train AI or machine-learning models.</li>
+        <li><strong>Your control.</strong> You can revoke access at any time (see "Revoking access" below), and the extension's options page has a "Disconnect Google account" button that clears its sign-in immediately.</li>
       </ul>
     </section>
 
