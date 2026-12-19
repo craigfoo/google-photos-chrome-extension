@@ -1,4 +1,4 @@
-# Upload to Google Photos (Chrome extension)
+# PhotoBeam – Save images to Google Photos (Chrome extension)
 
 Right-click any image in Chrome → **Upload to Google Photos**. The image is
 fetched, pushed to your Google Photos library through the Photos Library API,

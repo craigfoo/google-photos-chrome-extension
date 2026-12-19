@@ -31,8 +31,8 @@ export const STRINGS = {
 
   // Options page
   options: {
-    pageTitle: 'Upload to Google Photos – Options',
-    heading: 'Upload to Google Photos',
+    pageTitle: 'PhotoBeam – Options',
+    heading: 'PhotoBeam',
     albumCheckbox: 'Add uploads to an album',
     albumNameLabel: 'Album name',
     albumNamePlaceholder: 'e.g. From the web',

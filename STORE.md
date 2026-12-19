@@ -23,7 +23,7 @@ GitHub Pages under your own subdomain.
    a few minutes; up to an hour if DNS is slow to propagate). `docs/CNAME`
    in the repo keeps this setting across future deploys.
 5. Open https://photos.craigrettew.com/ — you should see the
-   "Upload to Google Photos" page with a padlock, and
+   "PhotoBeam" page with a padlock, and
    https://photos.craigrettew.com/privacy.html the privacy policy.
 6. Verify the domain in Search Console so Google accepts it as yours:
    https://search.google.com/search-console → **Add property** →
@@ -81,7 +81,7 @@ SETUP.md. Upload once to learn the new ID, then align everything with it.
 ## 4. Create the OAuth client for the store ID
 
 1. https://console.cloud.google.com/auth/clients → **+ Create client** →
-   type **Chrome Extension** → Name: `Upload to Google Photos (store)` →
+   type **Chrome Extension** → Name: `PhotoBeam (store)` →
    **Item ID**: the store Item ID from step 3.3 → **Create**.
 2. Copy the new **Client ID** (ends in `.apps.googleusercontent.com`) into
    `manifest.json` → `oauth2.client_id`, replacing the old one. Save.
@@ -90,6 +90,12 @@ SETUP.md. Upload once to learn the new ID, then align everything with it.
    client does not match step 3.3.
 
 ## 5. Finish the OAuth consent screen and submit for verification
+
+**App name rule:** Google rejects an app name that doesn't uniquely identify
+your brand, and doesn't allow "Google" in it. The app is **PhotoBeam**: that
+exact name must be the consent screen's App name (Branding page) and the
+landing page's heading. "Upload to Google Photos" is only the menu item's
+label, and "Save images to Google Photos" only a tagline in the store title.
 
 Without this, only your test users can sign in and everyone sees the
 "unverified app" screen.
@@ -114,7 +120,7 @@ Without this, only your test users can sign in and everyone sees the
      Verification Center click **Prepare for verification**. You will be
      asked for:
    - **Scope justification** for `photoslibrary.appendonly`. Paste:
-     > The extension adds a "Upload to Google Photos" item to Chrome's image
+     > PhotoBeam adds an "Upload to Google Photos" item to Chrome's image
      > context menu. When the user chooses it, the selected image is uploaded
      > to the user's own library via `uploads` and `mediaItems:batchCreate`,
      > optionally into an album created with `albums.create`. Append-only is

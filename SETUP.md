@@ -40,7 +40,7 @@ see when it worked.
 
 1. Go to https://console.cloud.google.com/auth/overview and click
    **Get started** (or **Configure** if it shows an existing config).
-2. App name: `Upload to Google Photos`. User support email: your address.
+2. App name: `PhotoBeam`. User support email: your address.
    Audience: **External**. Contact email: your address. Agree and **Create**.
    You should see the "OAuth Overview" page for your app.
 3. Left menu → **Audience** → under **Test users** click **+ Add users**, type
@@ -56,7 +56,7 @@ the Google consent screen again on the next upload — just approve it. If that
 annoys you: **Audience → Publish app → Confirm**. You do *not* have to submit
 for verification; an unverified app in Production keeps working with no
 7-day limit, at the cost of a "Google hasn't verified this app" warning on
-the first sign-in (click **Advanced → Go to Upload to Google Photos
+the first sign-in (click **Advanced → Go to PhotoBeam
 (unsafe)** once). Because it only ever uses the `appendonly` scope with your
 own account, that is fine for personal use.
 
@@ -78,12 +78,12 @@ own account, that is fine for personal use.
    Update.
 2. Click **Load unpacked**, pick this folder (the one containing
    `manifest.json`), **Select**.
-3. A card "Upload to Google Photos 1.1.0" appears. Under it, **ID:** must be
+3. A card "PhotoBeam – Save images to Google Photos" appears. Under it, **ID:** must be
    exactly the 32-letter ID from step 1. If it is different, the `key` in
    `manifest.json` was pasted wrong — fix it and click the ↻ reload icon on
    the card.
 4. Optional: click the puzzle-piece icon in the toolbar and pin
-   "Upload to Google Photos" so you can see the badge.
+   "PhotoBeam" so you can see the badge.
 
 ## 6. First-run smoke test
 
@@ -95,7 +95,7 @@ own account, that is fine for personal use.
    you added as a test user, and approve
    "Add to your Google Photos library". (In Testing mode you'll be told the
    app is unverified; continue.)
-4. Expected next: a small Chrome prompt "Upload to Google Photos wants
+4. Expected next: a small Chrome prompt "PhotoBeam – Save images to Google Photos wants
    additional permissions — Read and change your data on <image host>".
    Click **Allow**; it is asked once per image host (once per CDN for big
    sites like Facebook, e.g. "all fbcdn.net sites") and is what lets the
@@ -112,7 +112,7 @@ own account, that is fine for personal use.
 
 Open the service worker console first: `chrome://extensions` → the extension's
 card → click **service worker** (blue link). Errors are logged there with the
-prefix `[Upload to Google Photos]`.
+prefix `[PhotoBeam]`.
 
 | Symptom | Likely cause | What to check / do |
 | --- | --- | --- |

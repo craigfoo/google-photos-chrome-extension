@@ -59,7 +59,7 @@ function createMenu() {
 function buildMenu() {
   const logIfError = () => {
     const err = chrome.runtime.lastError;
-    if (err) console.warn('[Upload to Google Photos] context menu:', err.message);
+    if (err) console.warn('[PhotoBeam] context menu:', err.message);
   };
   return new Promise((resolve) => {
     chrome.contextMenus.removeAll(() => {
@@ -199,7 +199,7 @@ async function startUpload({ srcUrl, tabId, pageUrl, reuseId, hostAccess }) {
     setBadge('success');
     await feedback.success(result.productUrl || PHOTOS_HOME);
   } catch (err) {
-    console.error('[Upload to Google Photos] failed:', err);
+    console.error('[PhotoBeam] failed:', err);
     setBadge('failure');
     const reason = err instanceof UploadError ? err.message : String(err && err.message || err);
     await feedback.failure(reason);
@@ -460,7 +460,7 @@ function getAuthToken(interactive) {
       const token = typeof result === 'string' ? result : result && result.token;
       if (chrome.runtime.lastError || !token) {
         const msg = (chrome.runtime.lastError && chrome.runtime.lastError.message) || 'no token returned';
-        console.warn('[Upload to Google Photos] getAuthToken failed:', msg);
+        console.warn('[PhotoBeam] getAuthToken failed:', msg);
         reject(new UploadError(classifyAuthError(msg), { detail: msg }));
         return;
       }
@@ -513,7 +513,7 @@ async function withAuthRetry(operation) {
       return await operation(token);
     } catch (retryErr) {
       if (retryErr instanceof HttpError && retryErr.status === 401) {
-        console.warn('[Upload to Google Photos] 401 again with a fresh token:', retryErr.detail);
+        console.warn('[PhotoBeam] 401 again with a fresh token:', retryErr.detail);
         await removeCachedAuthToken(token);
         throw new UploadError('TOKEN', { detail: retryErr.detail });
       }

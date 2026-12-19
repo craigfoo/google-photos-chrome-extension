@@ -168,7 +168,7 @@ function bigBadge(state) {
 const statusBody = `
   <div class="storebar"><span class="storemark"></span><span class="storename">Web Store</span><span class="storesearch">Search extensions and themes</span></div>
   <div class="listing">
-    <div class="lhead"><img src="${icon128}" alt=""><div><div class="ltitle">Upload to Google Photos</div><div class="lmeta"><span>Extension</span><span>Tools</span></div></div></div>
+    <div class="lhead"><img src="${icon128}" alt=""><div><div class="ltitle">PhotoBeam – Save images to Google Photos</div><div class="lmeta"><span>Extension</span><span>Tools</span></div></div></div>
     <div class="carousel"><span class="arrow">‹</span><img class="shot" src="${photoUrl}" alt=""><span class="arrow">›</span></div>
     <div class="cdots"><i></i><i class="on"></i><i></i><i></i><i></i></div>
     <div class="ltext"></div><div class="ltext short"></div>
@@ -249,8 +249,8 @@ function promoTile({ w, h, titleSize, tagSize, iconSize, showToast }) {
     <div class="wrap">
       <img class="icon" src="${icon128}">
       <div>
-        <h1>Upload to Google Photos</h1>
-        <p>Right-click any image. It's in your library seconds later.</p>
+        <h1>PhotoBeam</h1>
+        <p>Right-click any image. It's in Google Photos seconds later.</p>
         ${showToast ? `<div class="toast"><img src="${photoUrl}"><div><b>${STRINGS.toast.success}</b><span>${STRINGS.toast.openLink}</span></div></div>` : ''}
       </div>
     </div>
@@ -290,7 +290,7 @@ function optionsMock(dark, port) {
   </style></head><body>
     <div class="caption"><img src="${icon128}">Optional: file every upload into an album</div>
     <div class="dialog">
-      <div class="head"><img src="${icon128}">Upload to Google Photos <span class="x">×</span></div>
+      <div class="head"><img src="${icon128}">PhotoBeam <span class="x">×</span></div>
       <iframe src="http://127.0.0.1:${port}/src/options.html"></iframe>
     </div>
     <div class="note">Looked up by name, created if missing, cached after that.</div>
@@ -374,7 +374,7 @@ server.close();
 
 await shot('screenshot-5-status.png', browserMock({
   badge: STRINGS.badge.success, badgeColor: BADGE_COLORS.success,
-  tabTitle: 'Upload to Google Photos - Chrome Web Store', url: 'chromewebstore.google.com/detail/upload-to-google-photos',
+  tabTitle: 'PhotoBeam – Save images to Google Photos - Chrome Web Store', url: 'chromewebstore.google.com/detail/photobeam',
   body: statusBody, extraCss: statusCss,
 }));
 
